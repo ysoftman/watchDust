@@ -12,16 +12,18 @@
   http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?numOfRows=4&pageNo=1&searchDate=2021-10-15&returnType=json&serviceKey=aaa
   ```
 
-- slack 알림
+- slack 알림을 받기 위한 설정
 
-  - 채널 메시지 보내기 api : <https://api.slack.com/methods/chat.postMessage>
-  - 토근 : <https://api.slack.com/apps> > 앱선택 > install app > oauth tokens
-    - oauth & permissions > scopes > add an oauth scopes > chart:write 추가 후 reinstall
-  - 사용예
+  - <https://api.slack.com/apps> > 앱 생성 후 선택
+    - oauth & permissions > oauth tokens 생성 및 확인
+    - oauth & permissions > scopes > add an oauth scopes > chart:write 추가
+  - 동작 테스트 예시
 
   ```bash
   curl -X POST https://slack.com/api/chat.postMessage -d "token=aaaaa&channel=dustinfo&username=watchDust bot&text=미세먼지 정보입니다."
   ```
+
+  - cron.yaml 에 설정된 url 및 schedule 에 따라 슬랙 채널로 알람 발송
 
 ## 빌드 및 실행
 
@@ -45,7 +47,7 @@ go build && . .env && ./watchdust
 go build && . .env && ./watchdust -servertype normal
 ```
 
-## google app engine 사용
+## google app engine 배포
 
 ```bash
 # gcloud 설치 - mac
