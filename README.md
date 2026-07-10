@@ -28,10 +28,10 @@
 ## 빌드 및 실행
 
 ```bash
-# 로컬에서 환경변수로 테스트할때 사용할 파일 생성
+# secret 파일 생성 (gitignore 됨, 로컬 실행과 deploy.sh 배포에 공용)
 cat << zzz > .env
-export WATCHDUST_OPENAPIAIRKOREA_SERVICE_KEY=""
-export WATCHDUST_SLACKAPI_TOKEN=""
+export WATCHDUST_OPENAPIAIRKOREA_SERVICE_KEY="발급받은서비스키"
+export WATCHDUST_SLACKAPI_TOKEN="xoxb-슬랙봇토큰"
 zzz
 
 # get packages
@@ -89,9 +89,12 @@ gcloud projects list
 gcloud config set project watchdust
 
 # glcoud 구글 app engine 에 배포하기
+# deploy.sh 는 .env 의 secret 을 env_variables 로 app.yaml 에 머지한
+# 임시 파일(app.deploy.yaml, gitignore 됨)을 만들어 배포하고 삭제한다.
+# 추가 인자는 gcloud app deploy 로 그대로 전달된다.
 # 배포 종료시 접속 가능한 url 이 표시된다.
 # 배포전 아래 내용이 출력된다. 이상이 있다면 gcloud init 로 다시 설정하자.
-# descriptor:      [/Users/ysoftman/workspace/watchDust/app.yaml]
+# descriptor:      [/Users/ysoftman/workspace/watchDust/app.deploy.yaml]
 # source:          [/Users/ysoftman/workspace/watchDust]
 # target project:  [watchdust]
 # target service:  [default]
@@ -100,7 +103,7 @@ gcloud config set project watchdust
 # --version 버전 명시
 # --promote 현재 배포한 버전이 모든 트랙픽(100%)을 받도록 한다. 기존 버전의 인스턴스는 트랙픽 0% 이 된다.
 # --stop-previous-version 새버전이 올라가면 기존 버전은 stop 하도록 한다.
-gcloud app deploy ./app.yaml --version 20260509 --promote --stop-previous-version
+./deploy.sh --version 20260509 --promote --stop-previous-version
 
 # 크론 설정
 gcloud app deploy cron.yaml
