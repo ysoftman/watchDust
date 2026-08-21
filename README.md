@@ -5,11 +5,12 @@
 - data 공공포털 openapi 한국환경공단 대기오염정보 조회 서비스(airkorea)
 
   - airkorea 지역명 검색 : <https://www.airkorea.or.kr/web/realSearch>
-  - data.go.kr 로그인해서 활용기간 2년씩 연장 필요 <https://www.data.go.kr/iim/api/selectAPIAcountView.do>
+  - data.go.kr 로그인해서 활용기간 2년씩 연장 필요 <https://www.data.go.kr/iim/api/selectAcountList.do>
   - 사용예
 
   ```bash
-  http://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?numOfRows=4&pageNo=1&searchDate=2021-10-15&returnType=json&serviceKey=aaa
+  curl "https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getMinuDustFrcstDspth?numOfRows=4&pageNo=1&searchDate=2026-08-15&returnType=json&serviceKey=${WATCHDUST_OPENAPIAIRKOREA_SERVICE_KEY}"
+
   ```
 
 - slack 알림을 받기 위한 설정
