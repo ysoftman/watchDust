@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"slices"
 	"strings"
@@ -35,12 +36,11 @@ func analDustInfo(jsonDustInfo *dustinfoResp) string {
 			continue
 		}
 
-		dustinfoMsg.WriteString(val.DataTime + "\n")
-		dustinfoMsg.WriteString(val.InformCode + "\n")
-		dustinfoMsg.WriteString(strings.TrimLeft(val.InformOverall, " ○") + "\n")
-		dustinfoMsg.WriteString(formatInformGrade(val.InformGrade) + "\n")
+		fmt.Fprintf(&dustinfoMsg, "%s\n%s\n%s\n%s\n",
+			val.DataTime, val.InformCode,
+			strings.TrimLeft(val.InformOverall, " ○"), formatInformGrade(val.InformGrade))
 		for _, line := range matchedURLs {
-			dustinfoMsg.WriteString(line + "\n")
+			fmt.Fprintln(&dustinfoMsg, line)
 		}
 		dustinfoMsg.WriteString("\n")
 		markedCode[val.InformCode] = true

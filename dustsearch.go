@@ -11,13 +11,21 @@ import (
 
 // 다음 검색으로 미세먼지 파악하기
 // 현재 지역의 미세먼지 정보는 javascript 로 파싱할 수 없어, 경기 지역만 본다.
+// main.go 주석 참조, 향후 재사용 예정. unused 진단 방지용 참조.
+var _ = fineDustSearch
+
 func fineDustSearch() string {
 	// Request the HTML page.
 	res, err := http.Get("https://search.daum.net/search?w=tot&ie=UTF-8&q=%EB%AF%B8%EC%84%B8%EB%A8%BC%EC%A7%80")
 	if err != nil {
 		log.Println(err)
+		return err.Error()
 	}
-	defer res.Body.Close()
+	defer func() {
+		if err := res.Body.Close(); err != nil {
+			log.Println(err)
+		}
+	}()
 	if res.StatusCode != 200 {
 		errmsg := "status code error: (" + strconv.Itoa(res.StatusCode) + ")" + res.Status
 		log.Println(errmsg)
